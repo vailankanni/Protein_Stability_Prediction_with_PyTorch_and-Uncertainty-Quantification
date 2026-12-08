@@ -68,7 +68,7 @@ predict mutations on a *new* protein. Expect lower, but honest, numbers.
 |------|-------|--------------|--------|
 | 0 | Predict the mean | A floor every model must beat | done |
 | 1 | **MLP** on one-hot sequences | The simplest neural net: learns which positions and residues matter | in progress |
-| 2 | **ESM-2 (transformer) fine-tune** | A protein language model pretrained on millions of natural sequences, using self-attention to capture how residues interact | ⏳ |
+| 2 | **ESM-2 (transformer) fine-tune** | A protein language model pretrained on millions of natural sequences, using self-attention to capture how residues interact |
 | 3 | **Uncertainty: deep ensembles vs. a GP on ESM-2 embeddings** | Which models know when they're wrong? 
 
 ## Results (test set: proteins never seen in training)
