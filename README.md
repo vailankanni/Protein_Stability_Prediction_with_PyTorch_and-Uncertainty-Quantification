@@ -26,3 +26,11 @@ After filtering to single substitutions with a numeric ΔΔG: **389,068 mutants 
 
 The distribution is skewed toward destabilizing mutations. Proline substitutions are the
 most destabilizing on average (−1.65 kcal/mol), followed by Asp, Gly and Glu.
+
+## Results (protein-held-out test set)
+
+**Baseline.** Predicting the training-set mean (−0.74 kcal/mol) for every test mutant gives an
+RMSE of **1.173 kcal/mol**. This is close to the test-set standard deviation (1.15), as expected
+for a model that captures no mutation-specific information. It's slightly higher because the
+test proteins are more destabilization-prone than the training proteins (mean −1.00 vs −0.74).
+Every model that follows must beat this floor to show it has learned anything.
