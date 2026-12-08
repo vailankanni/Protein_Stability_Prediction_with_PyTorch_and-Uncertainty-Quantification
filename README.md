@@ -1,7 +1,7 @@
 # Protein Stability Prediction with PyTorch and Uncertainty Quantification
 
 Predicting the change in folding stability (ΔΔG) caused by single point mutations, built up
-step by step in PyTorch: from a one-hot MLP baseline to a fine-tuned protein language model,
+step by step in PyTorch. From a one-hot MLP baseline to a fine-tuned protein language model
 ending with a comparison of deep-learning uncertainty against a Gaussian process.
 
 During my PhD I combined molecular dynamics simulations with Gaussian process surrogate
