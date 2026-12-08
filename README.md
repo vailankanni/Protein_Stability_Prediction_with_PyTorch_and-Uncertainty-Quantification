@@ -24,6 +24,8 @@ After filtering to single substitutions with a numeric ΔΔG: **389,068 mutants 
 | val   |  48,038 |  52 | −0.58 | 0.82 |
 | test  |  53,066 |  52 | −1.00 | 1.15 |
 
+![ΔΔG distribution](ddg_hist.png)
+
 The distribution is skewed toward destabilizing mutations. Proline substitutions are the
 most destabilizing on average (−1.65 kcal/mol), followed by Asp, Gly and Glu.
 
