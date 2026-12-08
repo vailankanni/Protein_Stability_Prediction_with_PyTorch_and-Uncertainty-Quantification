@@ -15,3 +15,14 @@ Each step is written from scratch and kept small enough to read in one sitting.
 [Tsuboyama et al. 2023, *Nature*](https://www.nature.com/articles/s41586-023-06328-6)
 mega-scale cDNA display proteolysis dataset (~776k measurements over hundreds of small
 domains), released on [Zenodo](https://zenodo.org/records/7844779) under CC BY 4.0.
+
+After filtering to single substitutions with a numeric ΔΔG: **389,068 mutants from 412 proteins**.
+
+| Split | Mutants | Proteins | Mean ΔΔG | SD |
+|-------|--------:|---------:|---------:|---:|
+| train | 287,964 | 308 | −0.74 | 1.02 |
+| val   |  48,038 |  52 | −0.58 | 0.82 |
+| test  |  53,066 |  52 | −1.00 | 1.15 |
+
+The distribution is skewed toward destabilizing mutations. Proline substitutions are the
+most destabilizing on average (−1.65 kcal/mol), followed by Asp, Gly and Glu.
