@@ -32,13 +32,15 @@ research: **when do deep learning models beat GPs, and how well does each one kn
 wrong?**
 
 
-## Data
+## The data
 
-[Tsuboyama et al. 2023, *Nature*](https://www.nature.com/articles/s41586-023-06328-6)
-mega-scale cDNA display proteolysis dataset (~776k measurements over hundreds of small
-domains), released on [Zenodo](https://zenodo.org/records/7844779) under CC BY 4.0.
+I use the **mega-scale protein stability dataset** from
+[Tsuboyama et al. 2023, *Nature*](https://www.nature.com/articles/s41586-023-06328-6), which
+measured folding stability for hundreds of thousands of mutants using cDNA display proteolysis.
+It is freely available on [Zenodo](https://zenodo.org/records/7844779) (CC BY 4.0).
 
-After filtering to single substitutions with a numeric ΔΔG: **389,068 mutants from 412 proteins**.
+After keeping only single amino-acid substitutions with a measured ΔΔG:
+**389,068 mutants across 412 small protein domains.**
 
 | Split | Mutants | Proteins | Mean ΔΔG | SD |
 |-------|--------:|---------:|---------:|---:|
@@ -51,10 +53,33 @@ After filtering to single substitutions with a numeric ΔΔG: **389,068 mutants 
 The distribution is skewed toward destabilizing mutations. Proline substitutions are the
 most destabilizing on average (−1.65 kcal/mol), followed by Asp, Gly and Glu.
 
-## Results (protein-held-out test set)
+### An honest split: by protein, not by mutation
 
-**Baseline.** Predicting the training-set mean (−0.74 kcal/mol) for every test mutant gives an
-RMSE of **1.173 kcal/mol**. This is close to the test-set standard deviation (1.15), as expected
-for a model that captures no mutation-specific information. It's slightly higher because the
-test proteins are more destabilization-prone than the training proteins (mean −1.00 vs −0.74).
-Every model that follows must beat this floor to show it has learned anything.
+Many papers split data randomly by mutation. Two mutants of the same protein share ~99% of their
+sequence, so a random split lets the model "memorize" each protein and report inflated scores.
+
+Here, **every protein appears in exactly one split** (grouped by sequence cluster). The test set
+contains proteins the model has never seen. That's the realistic scenario, where you'd want to
+predict mutations on a *new* protein. Expect lower, but honest, numbers.
+
+## Roadmap
+
+| Step | Model | What it adds | Status |
+|------|-------|--------------|--------|
+| 0 | Predict the mean | A floor every model must beat | done |
+| 1 | **MLP** on one-hot sequences | The simplest neural net: learns which positions and residues matter | in progress |
+| 2 | **ESM-2 (transformer) fine-tune** | A protein language model pretrained on millions of natural sequences, using self-attention to capture how residues interact | ⏳ |
+| 3 | **Uncertainty: deep ensembles vs. a GP on ESM-2 embeddings** | Which models know when they're wrong? 
+
+## Results (test set: proteins never seen in training)
+
+**Step 0 baseline.** Predicting the training-set mean (−0.74 kcal/mol) for every test mutant
+gives an **RMSE of 1.173 kcal/mol**. That's close to the spread of the test data itself
+(SD 1.15), as expected for a "model" that knows nothing about the mutation. Every model from here
+on must beat this number to show it has learned anything.
+
+*More results will be added as each step is completed.*
+
+## Acknowledgments & License
+
+Data: Tsuboyama et al. 2023 (CC BY 4.0). Code: MIT.
