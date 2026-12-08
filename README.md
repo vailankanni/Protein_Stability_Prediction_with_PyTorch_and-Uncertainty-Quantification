@@ -1,4 +1,4 @@
-# Protein-Stability-Prediction-with-PyTorch-and-Uncertainty-Quantification
+# Protein Stability Prediction with PyTorch and Uncertainty Quantification
 
 Predicting the change in folding stability (ΔΔG) caused by single point mutations, built up
 step by step in PyTorch: from a one-hot MLP baseline to a fine-tuned protein language model,
