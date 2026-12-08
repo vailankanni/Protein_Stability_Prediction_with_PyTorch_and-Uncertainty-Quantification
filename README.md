@@ -1,14 +1,36 @@
-# Protein Stability Prediction with PyTorch and Uncertainty Quantification
+# From MLP to ESM-2: Predicting Mutation Effects on Protein Stability
 
-Predicting the change in folding stability (ΔΔG) caused by single point mutations, built up
-step by step in PyTorch. From a one-hot MLP baseline to a fine-tuned protein language model
-ending with a comparison of deep-learning uncertainty against a Gaussian process.
+**Can a neural network look at a protein sequence and tell you whether a single mutation will
+make the protein fall apart?** This project builds that model from scratch in PyTorch, step by
+step, from the simplest possible baseline up to a fine-tuned protein language model. At each
+step I ask how well the model knows what it *doesn't* know.
 
-During my PhD I combined molecular dynamics simulations with Gaussian process surrogate
-models to predict membrane properties. This project carries that sequence-to-property
-approach over to protein stability, and asks a question from that work: when do deep
-learning models beat GPs, and how well does each one know what it doesn't know?
-Each step is written from scratch and kept small enough to read in one sitting.
+---
+
+## Why this matters
+
+Proteins only work when they fold into the right 3D shape. A single amino-acid change can
+destabilize that fold, which can cause disease, ruin an enzyme in a manufacturing process, or
+sink a drug candidate. The change in folding free energy caused by a mutation is called
+**ΔΔG** (kcal/mol):
+
+- **ΔΔG < 0** → the mutation **destabilizes** the protein (the common case)
+- **ΔΔG > 0** → the mutation **stabilizes** it (rare, and valuable for protein engineering)
+
+Measuring ΔΔG in the lab is slow and expensive. Predicting it from sequence alone lets you screen
+thousands of mutations computationally before touching a pipette.
+
+## Why I'm building this
+
+During my PhD I combined **molecular dynamics simulations** with **Gaussian process (GP)
+surrogate models** to predict membrane properties. GPs are excellent with small datasets and give
+honest uncertainty, but they don't scale to hundreds of thousands of data points and can't learn
+features directly from raw sequences.
+
+Deep learning is the opposite. So this project asks a question that comes straight out of my
+research: **when do deep learning models beat GPs, and how well does each one know when it's
+wrong?**
+
 
 ## Data
 
